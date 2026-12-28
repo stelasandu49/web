@@ -1,9 +1,17 @@
-# Image credits — Stela Beauty Hair
+# Imagini — Stela Beauty Hair
 
-The current website uses editorial stock photographs as illustrative visuals. They are not portraits of Stela, not photos of the salon at Creangă 4, and not documented client results. The real portfolio should be populated only with owner-approved photographs and client consent.
+Înlocuiește fișierele SVG cu fotografiile tale reale. Păstrează numele fișierelor dacă păstrezi și extensia SVG. Pentru JPG sau WEBP, schimbă extensia și actualizează calea în src/App.tsx.
 
-- Vinicius "amnx" Amano, Unsplash — salon hair appointment: https://unsplash.com/photos/a-woman-getting-her-hair-done-in-a-salon-lK8oXGycy88 (free under the Unsplash License).
-- Studio Michael França, Unsplash — stylist and client in a salon: https://unsplash.com/photos/a-woman-getting-her-hair-styled-by-a-professional-hair-stylist-hR3ecKHpq7k (free under the Unsplash License).
-- Ông Ngọc Dư, Pexels — long straight hair in a salon: https://www.pexels.com/photo/young-woman-with-long-straight-hair-in-salon-30661047/ (free under the Pexels License).
+| Fișier | Utilizare |
+|---|---|
+| hero-stela.svg | 01 · Fotografie principală — Portret profesional Stela — imaginea principală din prima secțiune. |
+| about-stela.svg | 02 · Despre Stela — Fotografie secundară pentru secțiunea Despre mine. |
+| service-reconstruction.svg | 03 · Reconstrucție capilară — Fotografie pentru serviciul de reconstrucție și tratamente. |
+| service-keratin.svg | 04 · Keratină și disciplinare — Fotografie pentru serviciile de keratină și disciplinare. |
+| service-scalp.svg | 05 · Îngrijirea scalpului — Fotografie pentru serviciile de îngrijire a scalpului. |
+| result-01.svg | 06 · Rezultat înainte și după 01 — Prima fotografie/colaj de rezultat real. |
+| result-02.svg | 07 · Rezultat înainte și după 02 — A doua fotografie/colaj de rezultat real. |
+| result-03.svg | 08 · Rezultat înainte și după 03 — A treia fotografie/colaj de rezultat real. |
+| course-stela.svg | 09 · Cursuri profesionale — Fotografie cu Stela în timpul instruirii sau o imagine reprezentativă pentru cursuri. |
 
-Do not describe stock photos as Stela's own work, a client testimonial, a clinical/trichoscopy image, or a before/after result. Replace them with authentic salon photography when available.
+Recomandări: fotografii verticale pentru portrete, imagini luminoase și clare, fără filtre care modifică rezultatul procedurilor. Pentru rezultate înainte/după, păstrează unghiul și lumina cât mai apropiate.
