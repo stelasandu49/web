@@ -29,6 +29,10 @@ Update `src/config/site.ts` with verified contact details, WhatsApp number, emai
 
 The booking form currently supports a configured JSON endpoint, a configured WhatsApp number, or a configured email address. It does not claim a request was delivered when no destination is configured. No real endpoint or analytics integration is active by default.
 
+## QA and release gate
+
+See `docs/QA_CHECKLIST.md`. This draft is not approved for production and must not be deployed until every release gate is verified.
+
 ## Content and evidence
 
 - 30-source professional bibliography: `docs/research/30-PROFESSIONAL-SOURCES.md`
