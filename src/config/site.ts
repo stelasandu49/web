@@ -5,12 +5,11 @@ export const siteConfig = {
   locales: ['ro', 'ru'] as const,
   city: 'Ungheni',
   country: 'Republica Moldova',
-  // Complete these owner-controlled details before enabling live contact integrations.
-  phoneDisplay: '',
-  whatsappNumber: '',
+  phoneDisplay: '+37369200644',
+  whatsappNumber: '37369200644',
   email: '',
   instagramUrl: '',
-  streetAddress: '',
+  streetAddress: 'Strada Ion Creangă 4, Zona Economică, bloc, etajul 4, cabinetul 417, Ungheni, Republica Moldova',
   mapEmbedUrl: '',
   bookingEndpoint: '',
   calendarUrl: '',
@@ -23,6 +22,6 @@ export const siteConfig = {
 export type Locale = typeof siteConfig.locales[number]
 
 export function localizedPath(locale: Locale, path = '') {
-  const clean = path.replace(/^\/+|\/+$/g, '')
+  const clean = path.replace(/^\\/+|\\/+$/g, '')
   return clean ? `/${locale}/${clean}` : `/${locale}`
 }
