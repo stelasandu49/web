@@ -22,6 +22,6 @@ export const siteConfig = {
 export type Locale = typeof siteConfig.locales[number]
 
 export function localizedPath(locale: Locale, path = '') {
-  const clean = path.replace(/^\\/+|\\/+$/g, '')
+  const clean = path.replace(/^\/+|\/+$/g, '')
   return clean ? `/${locale}/${clean}` : `/${locale}`
 }
