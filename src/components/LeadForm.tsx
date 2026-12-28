@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { siteConfig, type Locale } from '../config/site'
+import { ui } from '../data/content'
+
+export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 'booking' | 'course' }) {
+  const t = ui[locale]
+  const [notice, setNotice] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setNotice('')
+    const form = event.currentTarget
+    if (!form.reportValidity()) return
+    const values = Object.fromEntries(new FormData(form).entries())
+    const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
+    setSubmitting(true)
+    try {
+      if (endpoint) {
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...values, locale, kind }) })
+        if (!response.ok) throw new Error('Request failed')
+        setNotice(locale === 'ro' ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
+        form.reset()
+      } else {
+        const phone = siteConfig.whatsappNumber.replace(/\D/g, '')
+        if (phone) {
+          const message = Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n')
+          window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+          setNotice(locale === 'ro' ? 'Am deschis WhatsApp cu solicitarea pregătită. Apasă Trimite în WhatsApp.' : 'Открыт WhatsApp с подготовленной заявкой. Нажмите «Отправить» в WhatsApp.')
+        } else if (siteConfig.email) {
+          const subject = encodeURIComponent(kind === 'course' ? 'Înscriere curs — Stela Butnari' : 'Solicitare consultație — Stela Butnari')
+          const body = encodeURIComponent(Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n'))
+          window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
+          setNotice(locale === 'ro' ? 'Am pregătit mesajul în aplicația de e-mail.' : 'Сообщение подготовлено в почтовом приложении.')
+        } else {
+          setNotice(t.formPending)
+        }
+      }
+    } catch {
+      setNotice(locale === 'ro' ? 'Trimiterea nu a reușit. Verifică datele și încearcă din nou.' : 'Не удалось отправить. Проверьте данные и попробуйте ещё раз.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+  return <form className="contact-form" onSubmit={submit}>
+    <label>{t.name}<input name="name" autoComplete="name" required minLength={2}/></label>
+    <label>{t.phone}<input name="phone" type="tel" autoComplete="tel" required minLength={7}/></label>
+    <label>{t.email}<input name="email" type="email" autoComplete="email"/></label>
+    <label>{t.interest}<select name="interest" required defaultValue=""><option value="" disabled>—</option><option value="hair-service">{locale === 'ro' ? 'Procedură pentru păr' : 'Процедура для волос'}</option><option value="scalp">{locale === 'ro' ? 'Scalp / tricoscopie' : 'Кожа головы / трихоскопия'}</option><option value="course">{locale === 'ro' ? 'Curs profesional' : 'Профессиональный курс'}</option></select></label>
+    {kind === 'booking' && <>
+      <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
+      <label>{t.hairCondition}<textarea name="hairCondition" rows={3} placeholder={locale === 'ro' ? 'Vopsit, decolorat, proceduri anterioare, fragilitate...' : 'Окрашивание, осветление, предыдущие процедуры, ломкость...'}/></label>
+    </>}
+    <label>{t.message}<textarea name="message" rows={3}/></label>
+    <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
+    <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? '…' : t.submit}<ArrowRight size={16}/></button>
+    {notice && <p className="form-message" role="status" aria-live="polite">{notice}</p>}
+    <small className="form-note">{t.consultationOnly}</small>
+  </form>
+}
