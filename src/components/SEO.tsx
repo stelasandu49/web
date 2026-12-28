@@ -20,8 +20,8 @@ function localePath(pathname: string, locale: Locale) {
   const parts = pathname.split('/').filter(Boolean)
   const source = parts[0] === 'ru' ? 'ru' : 'ro'
   const slugs: Record<string, string> = source === 'ro'
-    ? {despre:'obo-mne',servicii:'uslugi',rezultate:'rezultaty',cursuri:'obuchenie',articole:'stati',contact:'kontakty',confidentialitate:'privacy',scalp:'scalp',cookies:'cookies'}
-    : { 'obo-mne':'despre',uslugi:'servicii',rezultaty:'rezultate',obuchenie:'cursuri',stati:'articole',kontakty:'contact',privacy:'confidentialitate',scalp:'scalp',cookies:'cookies' }
+    ? {despre:'obo-mne',servicii:'uslugi',rezultate:'rezultaty',recenzii:'otzyvy',recomandari:'produkty',cursuri:'obuchenie',articole:'stati',contact:'kontakty',confidentialitate:'privacy',scalp:'scalp',cookies:'cookies'}
+    : { 'obo-mne':'despre',uslugi:'servicii',rezultaty:'rezultate',otzyvy:'recenzii',produkty:'recomandari',obuchenie:'cursuri',stati:'articole',kontakty:'contact',privacy:'confidentialitate',scalp:'scalp',cookies:'cookies' }
   const first = parts[1] ?? ''
   const translated = source === locale ? first : (slugs[first] ?? first)
   return '/' + [locale, translated, ...parts.slice(2)].filter(Boolean).join('/')
