@@ -48,6 +48,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     <label>{t.email}<input name="email" type="email" autoComplete="email"/></label>
     <label>{t.interest}<select name="interest" required defaultValue=""><option value="" disabled>—</option><option value="hair-service">{locale === 'ro' ? 'Procedură pentru păr' : 'Процедура для волос'}</option><option value="scalp">{locale === 'ro' ? 'Scalp / tricoscopie' : 'Кожа головы / трихоскопия'}</option><option value="course">{locale === 'ro' ? 'Curs profesional' : 'Профессиональный курс'}</option></select></label>
     {kind === 'booking' && <>
+      <label>{locale === 'ro' ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
       <label>{t.hairCondition}<textarea name="hairCondition" rows={3} placeholder={locale === 'ro' ? 'Vopsit, decolorat, proceduri anterioare, fragilitate...' : 'Окрашивание, осветление, предыдущие процедуры, ломкость...'}/></label>
     </>}
