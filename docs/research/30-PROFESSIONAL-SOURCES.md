@@ -25,7 +25,7 @@ Research register compiled for the website content and implementation. The sourc
 19. **Keys to the Diagnosis of Hair Shaft Disorders: Part II** — *Actas Dermo-Sifiliográficas* (2022). Hair fragility disorders, history-taking and role of trichoscopy. https://pubmed.ncbi.nlm.nih.gov/35249692/
 20. **Seborrheic dermatitis: Overview** — American Academy of Dermatology. Clinical overview and recommendation for dermatologist assessment where diagnosis is uncertain. https://www.aad.org/public/diseases/a-z/seborrheic-dermatitis-overview
 
-## Web quality, accessibility, SEO, privacy and localization (10)
+## Additional clinical guidance, web quality, SEO and localization (10)
 
 21. **Seborrheic dermatitis: Diagnosis and treatment** — American Academy of Dermatology. Dermatologist-led care and use of dandruff shampoos as directed. https://www.aad.org/public/diseases/a-z/seborrheic-dermatitis-treatment
 22. **Hair Care** — Canadian Dermatology Association. Practical hair-care guidance, including wet-hair handling and chemical relaxer cautions. https://dermatology.ca/public-patients/diseases-conditions/hair-conditions/hair-care/
