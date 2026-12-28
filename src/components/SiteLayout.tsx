@@ -10,10 +10,13 @@ export function SiteLayout({ locale }: { locale: Locale }) {
   const items = navigation[locale]
   const opposite: Locale = locale === 'ro' ? 'ru' : 'ro'
   const current = useLocation()
-  const segment = current.pathname.split('/').filter(Boolean).slice(1).join('/')
+  const segments = current.pathname.split('/').filter(Boolean).slice(1)
+  const segment = segments[0] ?? ''
+  const rest = segments.slice(1).join('/')
   const paired = locale === 'ro'
     ? ({ 'despre':'obo-mne','servicii':'uslugi','scalp':'scalp','rezultate':'rezultaty','cursuri':'obuchenie','articole':'stati','contact':'kontakty','confidentialitate':'privacy','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
     : ({ 'obo-mne':'despre','uslugi':'servicii','scalp':'scalp','rezultaty':'rezultate','obuchenie':'cursuri','stati':'articole','kontakty':'contact','privacy':'confidentialitate','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
+  const pairedPath = [paired, rest].filter(Boolean).join('/')
 
   return <div className="site-shell">
     <a className="skip-link" href="#main-content">{locale === 'ro' ? 'Sari la conținut' : 'Перейти к содержанию'}</a>
@@ -27,9 +30,9 @@ export function SiteLayout({ locale }: { locale: Locale }) {
       </nav>
       <div className="header-actions">
         <div className="language-switch" aria-label="Language">
-          <Link className={locale === 'ro' ? 'active' : ''} to={localizedPath('ro', locale === 'ro' ? segment : paired)}>RO</Link>
+          <Link className={locale === 'ro' ? 'active' : ''} to={localizedPath('ro', locale === 'ro' ? [segment,rest].filter(Boolean).join('/') : pairedPath)}>RO</Link>
           <span>/</span>
-          <Link className={locale === 'ru' ? 'active' : ''} to={localizedPath('ru', locale === 'ru' ? segment : paired)}>RU</Link>
+          <Link className={locale === 'ru' ? 'active' : ''} to={localizedPath('ru', locale === 'ru' ? [segment,rest].filter(Boolean).join('/') : pairedPath)}>RU</Link>
         </div>
         <Link className="header-cta" to={localizedPath(locale, locale === 'ro' ? 'contact' : 'kontakty')}>{t.book}<ArrowRight size={15}/></Link>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
