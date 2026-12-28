@@ -1,11 +1,11 @@
-import { Link, useParams } from 'react-router-dom'
+import type { ReactNode } from 'react'\nimport { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CheckCircle2, GraduationCap, Microscope, Scissors, ShieldCheck } from 'lucide-react'
 import { siteConfig, localizedPath, type Locale } from '../config/site'
 import { articles, services, ui } from '../data/content'
 import { SEO } from '../components/SEO'
 import { LeadForm } from '../components/LeadForm'
 
-function Kicker({ children }: { children: React.ReactNode }) { return <p className="eyebrow"><span/>{children}</p> }
+function Kicker({ children }: { children: ReactNode }) { return <p className="eyebrow"><span/>{children}</p> }
 function PageIntro({ locale, eyebrow, title, text }: { locale: Locale; eyebrow: string; title: string; text: string }) {
   return <section className="page-intro section-wrap"><Kicker>{eyebrow}</Kicker><h1>{title}</h1><p>{text}</p></section>
 }
