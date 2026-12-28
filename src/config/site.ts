@@ -13,6 +13,7 @@ export const siteConfig = {
   streetAddress: '',
   mapEmbedUrl: '',
   bookingEndpoint: '',
+  calendarUrl: '',
   courseEndpoint: '',
   analyticsId: '',
   metaPixelId: '',
