@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'\nimport { Link, useParams } from 'react-router-dom'
+import type { ReactNode } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, CheckCircle2, GraduationCap, Microscope, Scissors, ShieldCheck } from 'lucide-react'
 import { siteConfig, localizedPath, type Locale } from '../config/site'
 import { articles, services, ui } from '../data/content'
