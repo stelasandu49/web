@@ -42,7 +42,7 @@ export function SiteLayout({ locale }: { locale: Locale }) {
     <footer className="footer">
       <Link className="brand footer-brand" to={localizedPath(locale)}><span className="brand-mark">SB</span><span><strong>STELA BUTNARI</strong><small>HAIR SCIENCE · EDUCATION</small></span></Link>
       <p>{t.footer}</p>
-      <div className="footer-meta"><span>{t.location}</span><Link to={localizedPath(locale, locale === 'ro' ? 'contact' : 'kontakty')}>{t.book}</Link></div>
+      <div className="footer-meta"><span>{t.location} · {siteConfig.phoneDisplay}</span><a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">WhatsApp</a><Link to={localizedPath(locale, locale === 'ro' ? 'contact' : 'kontakty')}>{t.book}</Link></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} STELA BUTNARI</span><span><Link to={localizedPath(locale, locale === 'ro' ? 'confidentialitate' : 'privacy')}>{t.privacy}</Link> · <Link to={localizedPath(locale, 'cookies')}>{t.cookies}</Link></span></div>
     </footer>
   </div>
