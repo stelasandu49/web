@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import { siteConfig, type Locale } from './config/site'
 import { SiteLayout } from './components/SiteLayout'
 import { CookieConsent } from './components/CookieConsent'
-import { ArticlesPage, AboutPage, ContactPage, CoursesPage, HomePage, NotFoundPage, PrivacyPage, ResultsPage, ScalpPage, ServiceDetailPage, ServicesPage, ArticlePage, CookiesPage } from './pages/Pages'
+import { ArticlesPage, AboutPage, ContactPage, CoursesPage, HomePage, NotFoundPage, PrivacyPage, ResultsPage, ScalpPage, ServiceDetailPage, ServicesPage, ArticlePage, CookiesPage, ReviewsPage, ProductsPage } from './pages/Pages'
 import './styles.css'
 
 function LocaleShell() {
@@ -14,8 +14,8 @@ function LocaleShell() {
 function LocalizedRoutes({ locale }: { locale: Locale }) {
   const ro = locale === 'ro'
   const slugs = ro
-    ? { about:'despre', services:'servicii', results:'rezultate', courses:'cursuri', articles:'articole', contact:'contact', privacy:'confidentialitate' }
-    : { about:'obo-mne', services:'uslugi', results:'rezultaty', courses:'obuchenie', articles:'stati', contact:'kontakty', privacy:'privacy' }
+    ? { about:'despre', services:'servicii', results:'rezultate', reviews:'recenzii', products:'recomandari', courses:'cursuri', articles:'articole', contact:'contact', privacy:'confidentialitate' }
+    : { about:'obo-mne', services:'uslugi', results:'rezultaty', reviews:'otzyvy', products:'produkty', courses:'obuchenie', articles:'stati', contact:'kontakty', privacy:'privacy' }
   return <Route path={`/${locale}`} element={<LocaleShell/>}>
     <Route index element={<HomePage locale={locale}/>}/>
     <Route path={slugs.about} element={<AboutPage locale={locale}/>}/>
@@ -23,6 +23,8 @@ function LocalizedRoutes({ locale }: { locale: Locale }) {
     <Route path={`${slugs.services}/:slug`} element={<ServiceDetailPage locale={locale}/>}/>
     <Route path="scalp" element={<ScalpPage locale={locale}/>}/>
     <Route path={slugs.results} element={<ResultsPage locale={locale}/>}/>
+    <Route path={slugs.reviews} element={<ReviewsPage locale={locale}/>}/>
+    <Route path={slugs.products} element={<ProductsPage locale={locale}/>}/>
     <Route path={slugs.courses} element={<CoursesPage locale={locale}/>}/>
     <Route path={slugs.articles} element={<ArticlesPage locale={locale}/>}/>
     <Route path={`${slugs.articles}/:slug`} element={<ArticlePage locale={locale}/>}/>
