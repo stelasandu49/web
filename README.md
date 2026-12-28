@@ -47,3 +47,7 @@ The booking form currently supports a configured JSON endpoint, a configured Wha
 - Test every route and language on mobile, tablet and desktop.
 - Run accessibility, performance, security and end-to-end checks.
 - Do not deploy until all launch gates pass.
+
+
+## Continuous integration
+GitHub Actions runs TypeScript validation and a Vite production build on pushes to feature branches and pull requests targeting main.
