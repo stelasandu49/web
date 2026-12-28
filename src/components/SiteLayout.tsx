@@ -14,8 +14,8 @@ export function SiteLayout({ locale }: { locale: Locale }) {
   const segment = segments[0] ?? ''
   const rest = segments.slice(1).join('/')
   const paired = locale === 'ro'
-    ? ({ 'despre':'obo-mne','servicii':'uslugi','scalp':'scalp','rezultate':'rezultaty','cursuri':'obuchenie','articole':'stati','contact':'kontakty','confidentialitate':'privacy','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
-    : ({ 'obo-mne':'despre','uslugi':'servicii','scalp':'scalp','rezultaty':'rezultate','obuchenie':'cursuri','stati':'articole','kontakty':'contact','privacy':'confidentialitate','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
+    ? ({ 'despre':'obo-mne','servicii':'uslugi','scalp':'scalp','rezultate':'rezultaty','recenzii':'otzyvy','recomandari':'produkty','cursuri':'obuchenie','articole':'stati','contact':'kontakty','confidentialitate':'privacy','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
+    : ({ 'obo-mne':'despre','uslugi':'servicii','scalp':'scalp','rezultaty':'rezultate','otzyvy':'recenzii','produkty':'recomandari','obuchenie':'cursuri','stati':'articole','kontakty':'contact','privacy':'confidentialitate','cookies':'cookies' } as Record<string,string>)[segment] ?? segment
   const pairedPath = [paired, rest].filter(Boolean).join('/')
 
   return <div className="site-shell">
