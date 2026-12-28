@@ -162,9 +162,9 @@ function App() {
             <p className="hero-note"><Sparkles size={15} />{t.note}</p>
           </div>
           <div className="hero-visual">
-            <div className="photo-placeholder hero-photo">
+            <div className="hero-photo">
+              <img src="/images/hero-stela.svg" alt="Fotografie principală Stela Beauty Hair" />
               <span className="photo-index">01 / STELA BEAUTY HAIR</span>
-              <div className="photo-message"><span>YOUR PHOTO</span><small>Portret profesional / lucrare reprezentativă</small></div>
             </div>
             <div className="hero-stamp"><span>CARE</span><span>WITH</span><strong>EXPERTISE</strong></div>
           </div>
@@ -178,7 +178,7 @@ function App() {
             <p>{t.aboutText}</p>
             <a className="text-link" href="#contact">{t.primary}<ArrowRight size={15} /></a>
           </div>
-          <div className="about-aside"><span className="outline-number">S.</span><p>STRUCTURĂ<br />· ANALIZĂ<br />· ÎNGRIJIRE</p></div>
+          <div className="about-aside"><img src="/images/about-stela.svg" alt="Stela Beauty Hair — despre specialist" /><p>STRUCTURĂ<br />· ANALIZĂ<br />· ÎNGRIJIRE</p></div>
         </section>
 
         <section className="services section-wrap" id="services">
@@ -191,6 +191,7 @@ function App() {
             {t.services.map((service, index) => (
               <article className="service-card" key={service[0]}>
                 <span className="card-number">0{index + 1}</span>
+                <img className="service-image" src={["/images/service-reconstruction.svg", "/images/service-keratin.svg", "/images/service-scalp.svg"][index]} alt={service[0]} />
                 <div className="service-icon"><Sparkles size={21} strokeWidth={1.4} /></div>
                 <h3>{service[0]}</h3>
                 <p>{service[1]}</p>
@@ -206,12 +207,12 @@ function App() {
             <p>{t.resultsText}</p>
           </div>
           <div className="results-grid">
-            {[1, 2, 3].map((item) => <div className="photo-placeholder result-photo" key={item}><span className="photo-index">RESULTAT 0{item}</span><span className="photo-add">+</span><small>Fotografie reală înainte / după</small></div>)}
+            {["/images/result-01.svg", "/images/result-02.svg", "/images/result-03.svg"].map((src, index) => <div className="result-photo" key={src}><img src={src} alt={`Rezultat Stela Beauty Hair ${index + 1}`} /><span className="photo-index">RESULTAT 0{index + 1}</span></div>)}
           </div>
         </section>
 
         <section className="education section-wrap" id="education">
-          <div className="education-mark"><span>SBH</span><Scissors size={34} strokeWidth={1} /></div>
+          <div className="education-mark"><img src="/images/course-stela.svg" alt="Cursuri profesionale Stela Beauty Hair" /></div>
           <div className="education-copy">
             <div className="section-kicker"><span>04</span><span>{t.educationLabel}</span></div>
             <h2>{t.educationTitle}</h2>
