@@ -105,3 +105,5 @@
 .faq-item summary:after{content:'+';position:absolute;right:5px;top:0;font-family:'DM Sans',sans-serif;font-size:20px;color:#9a8067}
 .faq-item[open] summary:after{content:'−'}
 .faq-item p{font-size:13px;line-height:1.85;color:#766e65;max-width:700px;margin:14px 0 0}
+
+.course-enquiry{grid-column:1/-1;border-top:1px solid var(--line);padding-top:35px;margin-top:10px}.course-enquiry h2{margin-bottom:24px}.course-enquiry .contact-form{max-width:760px}
