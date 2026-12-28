@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { siteConfig, type Locale } from '../config/site'
 import { ui } from '../data/content'
@@ -7,7 +8,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   const t = ui[locale]
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setNotice('')
     const form = event.currentTarget
