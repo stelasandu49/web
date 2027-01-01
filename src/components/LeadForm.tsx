@@ -71,11 +71,19 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         <legend>{t.hairCondition}</legend>
         <p>{locale === 'ro' ? 'Bifează toate variantele care se potrivesc:' : 'Отметьте все подходящие варианты:'}</p>
         {(locale === 'ro' ? [
-          ['keratin-nanoplasty','Keratina / nanoplastie'],
-          ['botox-reconstruction','Botox / reconstrucție']
+          ['coloring','Păr vopsit'],
+          ['bleaching','Păr decolorat'],
+          ['natural','Păr natural, fără proceduri chimice'],
+          ['dry-porous','Păr uscat / poros'],
+          ['fragile','Păr fragil / deteriorat'],
+          ['scalp','Probleme ale scalpului']
         ] : [
-          ['keratin-nanoplasty','Кератин / нанопластика'],
-          ['botox-reconstruction','Ботокс / реконструкция']
+          ['coloring','Окрашенные волосы'],
+          ['bleaching','Осветлённые волосы'],
+          ['natural','Натуральные волосы, без химических процедур'],
+          ['dry-porous','Сухие / пористые волосы'],
+          ['fragile','Ломкие / повреждённые волосы'],
+          ['scalp','Проблемы кожи головы']
         ]).map(([value, label]) => <label className="hair-history-option" key={value}><input type="checkbox" name="hairHistory" value={label}/><span>{label}</span></label>)}
         <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
       </fieldset>
