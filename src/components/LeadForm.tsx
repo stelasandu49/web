@@ -16,7 +16,6 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     const formData = new FormData(form)
     const values = Object.fromEntries(formData.entries())
     values.hairHistory = String(formData.get('hairHistory') || '')
-    values.hairConditionOther = String(formData.get('hairConditionOther') || '')
     const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
     setSubmitting(true)
     try {
@@ -87,7 +86,6 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
           ]).map(([value, label]) => <option key={value} value={label}>{label}</option>)}
         </select>
       </label>
-      <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
     </>}
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
