@@ -7,7 +7,7 @@ export const siteConfig = {
   country: 'Republica Moldova',
   phoneDisplay: '+37369200644',
   whatsappNumber: '37369200644',
-  email: '',
+  email: 'stelasandu49@gmail.com',
   instagramUrl: '',
   streetAddress: 'Strada Ion Creangă 4, Zona Economică, bloc, etajul 4, cabinetul 417, Ungheni, Republica Moldova',
   mapEmbedUrl: '',
