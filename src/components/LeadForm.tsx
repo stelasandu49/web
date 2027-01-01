@@ -43,6 +43,10 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
       } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: siteConfig.emailjsServiceId, template_id: siteConfig.emailjsTemplateId, user_id: siteConfig.emailjsPublicKey, template_params: { ...values, to_email: siteConfig.email, reply_to: values.email || siteConfig.email } }) })
         if (!response.ok) { const details = await response.text(); throw new Error(details || `EmailJS error (${response.status})`) }
+        if (siteConfig.emailjsAutoReplyTemplateId) {
+          const replyResponse = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: siteConfig.emailjsServiceId, template_id: siteConfig.emailjsAutoReplyTemplateId, user_id: siteConfig.emailjsPublicKey, template_params: { to_email: values.email, reply_to: siteConfig.email, name: values.name } }) })
+          if (!replyResponse.ok) { const details = await replyResponse.text(); throw new Error(`Solicitarea a fost trimisă, dar confirmarea către clientă nu a putut fi expediată: ${details || replyResponse.status}`) }
+        }
         setNotice(isRo ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
         setNoticeType('success')
         form.reset()
@@ -70,7 +74,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   return <form className="contact-form" onSubmit={submit}>
     <label>{t.name}<input name="name" autoComplete="name" required minLength={2}/></label>
     <label>{t.phone}<input name="phone" type="tel" autoComplete="tel" required minLength={7}/></label>
-    <label>{t.email}<input name="email" type="email" autoComplete="email"/></label>
+    <label>{t.email}<input name="email" type="email" autoComplete="email" required/></label>
     <label>{t.interest}<select name="interest" required defaultValue=""><option value="" disabled>—</option>{interestOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
     {kind === 'booking' && <>
       <label>{isRo ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>

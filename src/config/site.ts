@@ -10,6 +10,7 @@ export const siteConfig = {
   email: 'stelasandu49@gmail.com',
   emailjsServiceId: 'service_q7fl58t',
   emailjsTemplateId: 'template_uw8vlda',
+  emailjsAutoReplyTemplateId: 'template_8uodlrk',
   emailjsPublicKey: '3lPOB5w5Iyf2vKNOC',
   instagramUrl: '',
   streetAddress: 'Strada Ion Creangă 4, Zona Economică, bloc, etajul 4, cabinetul 417, Ungheni, Republica Moldova',
