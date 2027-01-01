@@ -92,7 +92,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         {locale === 'ro' ? 'Când a fost ultima vopsire / decolorare?' : 'Когда вы последний раз окрашивали / осветляли волосы?'}
         <select name="lastColoring" defaultValue="" required>
           <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
-          {(locale === 'ro' ? ['În ultima lună','1–3 luni în urmă','3–6 luni în urmă','6–12 luni în urmă','Peste un an'] : ['В течение последнего месяца','1–3 месяца назад','3–6 месяцев назад','6–12 месяцев назад','Более года назад']).map(option => <option key={option} value={option}>{option}</option>)}
+          {(locale === 'ro' ? ['1–3 luni în urmă','3–6 luni în urmă','6–12 luni în urmă'] : ['1–3 месяца назад','3–6 месяцев назад','6–12 месяцев назад']).map(option => <option key={option} value={option}>{option}</option>)}
         </select>
       </label>}
     </>}
