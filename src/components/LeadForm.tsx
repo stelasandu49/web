@@ -22,20 +22,28 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         if (!response.ok) throw new Error('Request failed')
         setNotice(locale === 'ro' ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
         form.reset()
+      } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: siteConfig.emailjsServiceId,
+            template_id: siteConfig.emailjsTemplateId,
+            user_id: siteConfig.emailjsPublicKey,
+            template_params: {
+              ...values,
+              to_email: siteConfig.email,
+              reply_to: values.email || siteConfig.email,
+              kind,
+              locale,
+            },
+          }),
+        })
+        if (!response.ok) throw new Error('EmailJS request failed')
+        setNotice(locale === 'ro' ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
+        form.reset()
       } else {
-        const phone = siteConfig.whatsappNumber.replace(/\D/g, '')
-        if (phone) {
-          const message = Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n')
-          window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
-          setNotice(locale === 'ro' ? 'Am deschis WhatsApp cu solicitarea pregătită. Apasă Trimite în WhatsApp.' : 'Открыт WhatsApp с подготовленной заявкой. Нажмите «Отправить» в WhatsApp.')
-        } else if (siteConfig.email) {
-          const subject = encodeURIComponent(kind === 'course' ? 'Înscriere curs — Stela Butnari' : 'Solicitare consultație — Stela Butnari')
-          const body = encodeURIComponent(Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n'))
-          window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
-          setNotice(locale === 'ro' ? 'Am pregătit mesajul în aplicația de e-mail.' : 'Сообщение подготовлено в почтовом приложении.')
-        } else {
-          setNotice(t.formPending)
-        }
+        setNotice(t.formPending)
       }
     } catch {
       setNotice(locale === 'ro' ? 'Trimiterea nu a reușit. Verifică datele și încearcă din nou.' : 'Не удалось отправить. Проверьте данные и попробуйте ещё раз.')
