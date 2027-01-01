@@ -15,7 +15,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     if (!form.reportValidity()) return
     const formData = new FormData(form)
     const values = Object.fromEntries(formData.entries())
-    values.hairHistory = formData.getAll('hairHistory').join(', ')
+    values.hairHistory = String(formData.get('hairHistory') || '')
     values.hairConditionOther = String(formData.get('hairConditionOther') || '')
     const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
     setSubmitting(true)
@@ -67,26 +67,27 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     {kind === 'booking' && <>
       <label>{locale === 'ro' ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
-      <fieldset className="hair-history-field">
-        <legend>{t.hairCondition}</legend>
-        <p>{locale === 'ro' ? 'Bifează toate variantele care se potrivesc:' : 'Отметьте все подходящие варианты:'}</p>
-        {(locale === 'ro' ? [
-          ['coloring','Păr vopsit'],
-          ['bleaching','Păr decolorat'],
-          ['natural','Păr natural, fără proceduri chimice'],
-          ['dry-porous','Păr uscat / poros'],
-          ['fragile','Păr fragil / deteriorat'],
-          ['scalp','Probleme ale scalpului']
-        ] : [
-          ['coloring','Окрашенные волосы'],
-          ['bleaching','Осветлённые волосы'],
-          ['natural','Натуральные волосы, без химических процедур'],
-          ['dry-porous','Сухие / пористые волосы'],
-          ['fragile','Ломкие / повреждённые волосы'],
-          ['scalp','Проблемы кожи головы']
-        ]).map(([value, label]) => <label className="hair-history-option" key={value}><input type="checkbox" name="hairHistory" value={label}/><span>{label}</span></label>)}
-        <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
-      </fieldset>
+      <label className="hair-history-field">{t.hairCondition}
+        <select name="hairHistory" defaultValue="">
+          <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
+          {(locale === 'ro' ? [
+            ['coloring','Păr vopsit'],
+            ['bleaching','Păr decolorat'],
+            ['natural','Păr natural, fără proceduri chimice'],
+            ['dry-porous','Păr uscat / poros'],
+            ['fragile','Păr fragil / deteriorat'],
+            ['scalp','Probleme ale scalpului']
+          ] : [
+            ['coloring','Окрашенные волосы'],
+            ['bleaching','Осветлённые волосы'],
+            ['natural','Натуральные волосы, без химических процедур'],
+            ['dry-porous','Сухие / пористые волосы'],
+            ['fragile','Ломкие / повреждённые волосы'],
+            ['scalp','Проблемы кожи головы']
+          ]).map(([value, label]) => <option key={value} value={label}>{label}</option>)}
+        </select>
+      </label>
+      <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
     </>}
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
