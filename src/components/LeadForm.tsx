@@ -13,7 +13,10 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     setNotice('')
     const form = event.currentTarget
     if (!form.reportValidity()) return
-    const values = Object.fromEntries(new FormData(form).entries())
+    const formData = new FormData(form)
+    const values = Object.fromEntries(formData.entries())
+    values.hairHistory = formData.getAll('hairHistory').join(', ')
+    values.hairConditionOther = String(formData.get('hairConditionOther') || '')
     const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
     setSubmitting(true)
     try {
@@ -64,7 +67,16 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     {kind === 'booking' && <>
       <label>{locale === 'ro' ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
-      <label>{t.hairCondition}<textarea name="hairCondition" rows={3} placeholder={locale === 'ro' ? 'Vopsit, decolorat, proceduri anterioare, fragilitate...' : 'Окрашивание, осветление, предыдущие процедуры, ломкость...'}/></label>
+      <fieldset className="hair-history-field">
+        <legend>{t.hairCondition}</legend>
+        <p>{locale === 'ro' ? 'Bifează toate variantele care se potrivesc:' : 'Отметьте все подходящие варианты:'}</p>
+        {(locale === 'ro' ? [
+          ['coloring','Păr vopsit'],['bleaching','Păr decolorat / șuvițe'],['keratin','Keratina / nanoplastie'],['botox','Botox pentru păr'],['other-procedures','Alte proceduri chimice'],['reconstruction','Tratamente de reconstrucție'],['dryness','Uscăciune'],['breakage','Fragilitate / rupere'],['split-ends','Vârfuri despicate'],['hair-loss','Cădere accentuată'],['scalp-sensitivity','Sensibilitate a scalpului'],['none','Fără proceduri chimice anterioare']
+        ] : [
+          ['coloring','Окрашенные волосы'],['bleaching','Осветление / мелирование'],['keratin','Кератин / нанопластика'],['botox','Ботокс для волос'],['other-procedures','Другие химические процедуры'],['reconstruction','Восстанавливающие процедуры'],['dryness','Сухость'],['breakage','Ломкость волос'],['split-ends','Секущиеся кончики'],['hair-loss','Выраженное выпадение'],['scalp-sensitivity','Чувствительная кожа головы'],['none','Ранее не было химических процедур']
+        ]).map(([value, label]) => <label className="hair-history-option" key={value}><input type="checkbox" name="hairHistory" value={label}/><span>{label}</span></label>)}
+        <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
+      </fieldset>
     </>}
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
