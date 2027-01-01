@@ -22,7 +22,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     if (!form.reportValidity()) return
     const formData = new FormData(form)
     const values = Object.fromEntries(formData.entries())
-    values.hairHistory = formData.getAll('hairHistory').join(', ')
+    values.hairHistory = historyOptions.filter(([value]) => hairHistory.includes(value)).map(([, label]) => label).join(', ')
     const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
     setSubmitting(true)
     try {
@@ -60,12 +60,18 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     {kind === 'booking' && <>
       <label>{isRo ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(isRo ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
-      <label className="hair-history-field">{t.hairCondition}
-        <select name="hairHistory" multiple value={hairHistory} onChange={event => setHairHistory(Array.from(event.target.selectedOptions, option => option.value))}>
-          {historyOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-        <small>{isRo ? 'Poți selecta mai multe opțiuni ținând apăsat Ctrl (Windows) sau Command (Mac).' : 'Можно выбрать несколько вариантов, удерживая Ctrl (Windows) или Command (Mac).'}</small>
-      </label>
+      <div className="hair-history-field">
+        <label>{t.hairCondition}</label>
+        <details className="history-dropdown">
+          <summary>{hairHistory.length ? (isRo ? `Selectate: ${hairHistory.length}` : `Выбрано: ${hairHistory.length}`) : (isRo ? 'Selectează...' : 'Выберите...')}</summary>
+          <div className="history-dropdown-options">
+            {historyOptions.map(([value, label]) => <label className="history-option" key={value}>
+              <input type="checkbox" checked={has(value)} onChange={event => setHairHistory(current => event.target.checked ? [...current, value] : current.filter(item => item !== value))}/>
+              <span>{label}</span>
+            </label>)}
+          </div>
+        </details>
+      </div>
       {has('coloring') && timeField('lastColoring', isRo ? 'Cu cât timp în urmă a fost vopsit părul?' : 'Как давно волосы были окрашены?')}
       {has('bleaching') && timeField('lastBleaching', isRo ? 'Cu cât timp în urmă a fost decolorat părul?' : 'Как давно волосы были осветлены?')}
       {has('chemical') && timeField('lastChemicalProcedure', isRo ? 'Cu cât timp în urmă au fost efectuate procedurile chimice?' : 'Как давно проводились химические процедуры?')}
