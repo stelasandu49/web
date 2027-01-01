@@ -9,7 +9,7 @@ export const siteConfig = {
   whatsappNumber: '37369200644',
   email: 'stelasandu49@gmail.com',
   emailjsServiceId: 'service_q7fl58t',
-  emailjsTemplateId: '5qfuali',
+  emailjsTemplateId: 'template_uw8vlda',
   emailjsPublicKey: '3lPOB5w5Iyf2vKNOC',
   instagramUrl: '',
   streetAddress: 'Strada Ion Creangă 4, Zona Economică, bloc, etajul 4, cabinetul 417, Ungheni, Republica Moldova',
