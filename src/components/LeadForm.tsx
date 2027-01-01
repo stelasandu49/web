@@ -71,9 +71,11 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         <legend>{t.hairCondition}</legend>
         <p>{locale === 'ro' ? 'Bifează toate variantele care se potrivesc:' : 'Отметьте все подходящие варианты:'}</p>
         {(locale === 'ro' ? [
-          ['coloring','Păr vopsit'],['bleaching','Păr decolorat / șuvițe'],['keratin','Keratina / nanoplastie'],['botox','Botox pentru păr'],['other-procedures','Alte proceduri chimice'],['reconstruction','Tratamente de reconstrucție'],['dryness','Uscăciune'],['breakage','Fragilitate / rupere'],['split-ends','Vârfuri despicate'],['hair-loss','Cădere accentuată'],['scalp-sensitivity','Sensibilitate a scalpului'],['none','Fără proceduri chimice anterioare']
+          ['keratin-nanoplasty','Keratina / nanoplastie'],
+          ['botox-reconstruction','Botox / reconstrucție']
         ] : [
-          ['coloring','Окрашенные волосы'],['bleaching','Осветление / мелирование'],['keratin','Кератин / нанопластика'],['botox','Ботокс для волос'],['other-procedures','Другие химические процедуры'],['reconstruction','Восстанавливающие процедуры'],['dryness','Сухость'],['breakage','Ломкость волос'],['split-ends','Секущиеся кончики'],['hair-loss','Выраженное выпадение'],['scalp-sensitivity','Чувствительная кожа головы'],['none','Ранее не было химических процедур']
+          ['keratin-nanoplasty','Кератин / нанопластика'],
+          ['botox-reconstruction','Ботокс / реконструкция']
         ]).map(([value, label]) => <label className="hair-history-option" key={value}><input type="checkbox" name="hairHistory" value={label}/><span>{label}</span></label>)}
         <label>{locale === 'ro' ? 'Alte detalii (opțional)' : 'Дополнительные сведения (необязательно)'}<textarea name="hairConditionOther" rows={2}/></label>
       </fieldset>
