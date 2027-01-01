@@ -47,10 +47,10 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   }
   const historyOptions = isRo ? [
     ['coloring', 'Păr vopsit'], ['bleaching', 'Păr decolorat'], ['chemical', 'Păr cu alte proceduri chimice'],
-    ['natural', 'Păr natural, fără proceduri chimice'], ['dry-porous', 'Păr uscat / poros'], ['fragile', 'Păr fragil / deteriorat'], ['scalp', 'Probleme ale scalpului'],
+    ['natural', 'Păr natural'], ['dry-porous', 'Păr uscat / poros'], ['fragile', 'Păr fragil / deteriorat'], ['scalp', 'Probleme ale scalpului'],
   ] : [
     ['coloring', 'Окрашенные волосы'], ['bleaching', 'Осветлённые волосы'], ['chemical', 'Волосы после других химических процедур'],
-    ['natural', 'Натуральные волосы, без химических процедур'], ['dry-porous', 'Сухие / пористые волосы'], ['fragile', 'Ломкие / повреждённые волосы'], ['scalp', 'Проблемы кожи головы'],
+    ['natural', 'Натуральные волосы'], ['dry-porous', 'Сухие / пористые волосы'], ['fragile', 'Ломкие / повреждённые волосы'], ['scalp', 'Проблемы кожи головы'],
   ]
   return <form className="contact-form" onSubmit={submit}>
     <label>{t.name}<input name="name" autoComplete="name" required minLength={2}/></label>
