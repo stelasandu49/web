@@ -7,6 +7,7 @@ import { ui } from '../data/content'
 export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 'booking' | 'course' }) {
   const t = ui[locale]
   const [notice, setNotice] = useState('')
+  const [noticeType, setNoticeType] = useState<'success' | 'error' | 'info'>('info')
   const [submitting, setSubmitting] = useState(false)
   const [hairHistory, setHairHistory] = useState<string[]>([])
   const isRo = locale === 'ro'
@@ -18,6 +19,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setNotice('')
+    setNoticeType('info')
     const form = event.currentTarget
     if (!form.reportValidity()) return
     const formData = new FormData(form)
@@ -30,19 +32,22 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...values, locale, kind }) })
         if (!response.ok) throw new Error('Request failed')
         setNotice(isRo ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
+        setNoticeType('success')
         form.reset()
         setHairHistory([])
       } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: siteConfig.emailjsServiceId, template_id: siteConfig.emailjsTemplateId, user_id: siteConfig.emailjsPublicKey, template_params: { ...values, to_email: siteConfig.email, reply_to: values.email || siteConfig.email, kind, locale } }) })
         if (!response.ok) { const details = await response.text(); throw new Error(details || `EmailJS error (${response.status})`) }
         setNotice(isRo ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
+        setNoticeType('success')
         form.reset()
         setHairHistory([])
-      } else setNotice(t.formPending)
+      } else { setNotice(t.formPending); setNoticeType('info') }
     } catch (error) {
       const details = error instanceof Error ? error.message : String(error)
       console.error('EmailJS submission failed:', details)
       setNotice(isRo ? `Trimiterea nu a reușit: ${details}` : `Не удалось отправить: ${details}`)
+      setNoticeType('error')
     } finally { setSubmitting(false) }
   }
   const historyOptions = isRo ? [
@@ -79,7 +84,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
     <button className="button button-dark submit-button" type="submit" disabled={submitting}>{submitting ? '…' : t.submit}<ArrowRight size={16}/></button>
-    {notice && <p className="form-message" role="status" aria-live="polite">{notice}</p>}
+    {notice && <p className={`form-message ${noticeType}`} role="status" aria-live="polite">{notice}</p>}
     <small className="form-note">{t.consultationOnly}</small>
   </form>
 }
