@@ -11,17 +11,9 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   const [hairHistory, setHairHistory] = useState<string[]>([])
   const isRo = locale === 'ro'
   const has = (key: string) => hairHistory.includes(key)
-  const timeOptions = isRo
-    ? ['1–3 luni în urmă', '3–6 luni în urmă', '6–12 luni în urmă']
-    : ['1–3 месяца назад', '3–6 месяцев назад', '6–12 месяцев назад']
+  const timeOptions = isRo ? ['1–3 luni în urmă', '3–6 luni în urmă', '6–12 luni în urmă'] : ['1–3 месяца назад', '3–6 месяцев назад', '6–12 месяцев назад']
   function timeField(name: string, label: string) {
-    return <label>
-      {label}
-      <select name={name} defaultValue="" required>
-        <option value="">{isRo ? 'Selectează...' : 'Выберите...'}</option>
-        {timeOptions.map(option => <option key={option} value={option}>{option}</option>)}
-      </select>
-    </label>
+    return <label>{label}<select name={name} defaultValue="" required><option value="">{isRo ? 'Selectează...' : 'Выберите...'}</option>{timeOptions.map(option => <option key={option} value={option}>{option}</option>)}</select></label>
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -41,56 +33,24 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         form.reset()
         setHairHistory([])
       } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
-        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: siteConfig.emailjsServiceId,
-            template_id: siteConfig.emailjsTemplateId,
-            user_id: siteConfig.emailjsPublicKey,
-            template_params: {
-              ...values,
-              to_email: siteConfig.email,
-              reply_to: values.email || siteConfig.email,
-              kind,
-              locale,
-            },
-          }),
-        })
-        if (!response.ok) {
-          const details = await response.text()
-          throw new Error(details || `EmailJS error (${response.status})`)
-        }
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: siteConfig.emailjsServiceId, template_id: siteConfig.emailjsTemplateId, user_id: siteConfig.emailjsPublicKey, template_params: { ...values, to_email: siteConfig.email, reply_to: values.email || siteConfig.email, kind, locale } }) })
+        if (!response.ok) { const details = await response.text(); throw new Error(details || `EmailJS error (${response.status})`) }
         setNotice(isRo ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
         form.reset()
         setHairHistory([])
-      } else {
-        setNotice(t.formPending)
-      }
+      } else setNotice(t.formPending)
     } catch (error) {
       const details = error instanceof Error ? error.message : String(error)
       console.error('EmailJS submission failed:', details)
       setNotice(isRo ? `Trimiterea nu a reușit: ${details}` : `Не удалось отправить: ${details}`)
-    } finally {
-      setSubmitting(false)
-    }
+    } finally { setSubmitting(false) }
   }
   const historyOptions = isRo ? [
-    ['coloring', 'Păr vopsit'],
-    ['bleaching', 'Păr decolorat'],
-    ['chemical', 'Păr cu alte proceduri chimice'],
-    ['natural', 'Păr natural, fără proceduri chimice'],
-    ['dry-porous', 'Păr uscat / poros'],
-    ['fragile', 'Păr fragil / deteriorat'],
-    ['scalp', 'Probleme ale scalpului'],
+    ['coloring', 'Păr vopsit'], ['bleaching', 'Păr decolorat'], ['chemical', 'Păr cu alte proceduri chimice'],
+    ['natural', 'Păr natural'], ['dry-porous', 'Păr uscat / poros'], ['fragile', 'Păr fragil / deteriorat'], ['scalp', 'Probleme ale scalpului'],
   ] : [
-    ['coloring', 'Окрашенные волосы'],
-    ['bleaching', 'Осветлённые волосы'],
-    ['chemical', 'Волосы после других химических процедур'],
-    ['natural', 'Натуральные волосы, без химических процедур'],
-    ['dry-porous', 'Сухие / пористые волосы'],
-    ['fragile', 'Ломкие / повреждённые волосы'],
-    ['scalp', 'Проблемы кожи головы'],
+    ['coloring', 'Окрашенные волосы'], ['bleaching', 'Осветлённые волосы'], ['chemical', 'Волосы после других химических процедур'],
+    ['natural', 'Натуральные волосы'], ['dry-porous', 'Сухие / пористые волосы'], ['fragile', 'Ломкие / повреждённые волосы'], ['scalp', 'Проблемы кожи головы'],
   ]
   return <form className="contact-form" onSubmit={submit}>
     <label>{t.name}<input name="name" autoComplete="name" required minLength={2}/></label>
@@ -100,12 +60,8 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     {kind === 'booking' && <>
       <label>{isRo ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(isRo ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
-      <fieldset className="hair-history-field">
-        <legend>{t.hairCondition}</legend>
-        {historyOptions.map(([value, label]) => <label className="checkbox-option" key={value}>
-          <input type="checkbox" name="hairHistory" value={label} checked={has(value)} onChange={event => setHairHistory(current => event.target.checked ? [...current, value] : current.filter(item => item !== value))}/>
-          <span>{label}</span>
-        </label>)}
+      <fieldset className="hair-history-field"><legend>{t.hairCondition}</legend>
+        {historyOptions.map(([value, label]) => <label className="checkbox-option" key={value}><input type="checkbox" name="hairHistory" value={label} checked={has(value)} onChange={event => setHairHistory(current => event.target.checked ? [...current, value] : current.filter(item => item !== value))}/><span>{label}</span></label>)}
       </fieldset>
       {has('coloring') && timeField('lastColoring', isRo ? 'Cu cât timp în urmă a fost vopsit părul?' : 'Как давно волосы были окрашены?')}
       {has('bleaching') && timeField('lastBleaching', isRo ? 'Cu cât timp în urmă a fost decolorat părul?' : 'Как давно волосы были осветлены?')}
