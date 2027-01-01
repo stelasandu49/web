@@ -39,14 +39,19 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
             },
           }),
         })
-        if (!response.ok) throw new Error('EmailJS request failed')
+        if (!response.ok) {
+          const details = await response.text()
+          throw new Error(details || `EmailJS error (${response.status})`)
+        }
         setNotice(locale === 'ro' ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
         form.reset()
       } else {
         setNotice(t.formPending)
       }
-    } catch {
-      setNotice(locale === 'ro' ? 'Trimiterea nu a reușit. Verifică datele și încearcă din nou.' : 'Не удалось отправить. Проверьте данные и попробуйте ещё раз.')
+    } catch (error) {
+      const details = error instanceof Error ? error.message : String(error)
+      console.error('EmailJS submission failed:', details)
+      setNotice(locale === 'ro' ? `Trimiterea nu a reușit: ${details}` : `Не удалось отправить: ${details}`)
     } finally {
       setSubmitting(false)
     }
