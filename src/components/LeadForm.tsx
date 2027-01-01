@@ -8,6 +8,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   const t = ui[locale]
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [hairHistory, setHairHistory] = useState('')
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setNotice('')
@@ -24,6 +25,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         if (!response.ok) throw new Error('Request failed')
         setNotice(locale === 'ro' ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
         form.reset()
+        setHairHistory('')
       } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
@@ -67,7 +69,7 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
       <label>{locale === 'ro' ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
       <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
       <label className="hair-history-field">{t.hairCondition}
-        <select name="hairHistory" defaultValue="">
+        <select name="hairHistory" value={hairHistory} onChange={event => setHairHistory(event.target.value)}>
           <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
           {(locale === 'ro' ? [
             ['coloring','Păr vopsit'],
@@ -86,6 +88,13 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
           ]).map(([value, label]) => <option key={value} value={label}>{label}</option>)}
         </select>
       </label>
+      {(hairHistory === (locale === 'ro' ? 'Păr vopsit' : 'Окрашенные волосы') || hairHistory === (locale === 'ro' ? 'Păr decolorat' : 'Осветлённые волосы')) && <label>
+        {locale === 'ro' ? 'Când a fost ultima vopsire / decolorare?' : 'Когда вы последний раз окрашивали / осветляли волосы?'}
+        <select name="lastColoring" defaultValue="" required>
+          <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
+          {(locale === 'ro' ? ['În ultima lună','1–3 luni în urmă','3–6 luni în urmă','6–12 luni în urmă','Peste un an'] : ['В течение последнего месяца','1–3 месяца назад','3–6 месяцев назад','6–12 месяцев назад','Более года назад']).map(option => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </label>}
     </>}
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
