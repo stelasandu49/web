@@ -8,7 +8,21 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
   const t = ui[locale]
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [hairHistory, setHairHistory] = useState('')
+  const [hairHistory, setHairHistory] = useState<string[]>([])
+  const isRo = locale === 'ro'
+  const has = (key: string) => hairHistory.includes(key)
+  const timeOptions = isRo
+    ? ['1–3 luni în urmă', '3–6 luni în urmă', '6–12 luni în urmă']
+    : ['1–3 месяца назад', '3–6 месяцев назад', '6–12 месяцев назад']
+  function timeField(name: string, label: string) {
+    return <label>
+      {label}
+      <select name={name} defaultValue="" required>
+        <option value="">{isRo ? 'Selectează...' : 'Выберите...'}</option>
+        {timeOptions.map(option => <option key={option} value={option}>{option}</option>)}
+      </select>
+    </label>
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setNotice('')
@@ -16,16 +30,16 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
     if (!form.reportValidity()) return
     const formData = new FormData(form)
     const values = Object.fromEntries(formData.entries())
-    values.hairHistory = String(formData.get('hairHistory') || '')
+    values.hairHistory = formData.getAll('hairHistory').join(', ')
     const endpoint = kind === 'course' ? siteConfig.courseEndpoint : siteConfig.bookingEndpoint
     setSubmitting(true)
     try {
       if (endpoint) {
         const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...values, locale, kind }) })
         if (!response.ok) throw new Error('Request failed')
-        setNotice(locale === 'ro' ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
+        setNotice(isRo ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
         form.reset()
-        setHairHistory('')
+        setHairHistory([])
       } else if (siteConfig.emailjsServiceId && siteConfig.emailjsTemplateId && siteConfig.emailjsPublicKey) {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
@@ -47,54 +61,55 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
           const details = await response.text()
           throw new Error(details || `EmailJS error (${response.status})`)
         }
-        setNotice(locale === 'ro' ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
+        setNotice(isRo ? 'Solicitarea a fost trimisă cu succes. Îți mulțumim!' : 'Заявка успешно отправлена. Спасибо!')
         form.reset()
+        setHairHistory([])
       } else {
         setNotice(t.formPending)
       }
     } catch (error) {
       const details = error instanceof Error ? error.message : String(error)
       console.error('EmailJS submission failed:', details)
-      setNotice(locale === 'ro' ? `Trimiterea nu a reușit: ${details}` : `Не удалось отправить: ${details}`)
+      setNotice(isRo ? `Trimiterea nu a reușit: ${details}` : `Не удалось отправить: ${details}`)
     } finally {
       setSubmitting(false)
     }
   }
+  const historyOptions = isRo ? [
+    ['coloring', 'Păr vopsit'],
+    ['bleaching', 'Păr decolorat'],
+    ['chemical', 'Păr cu alte proceduri chimice'],
+    ['natural', 'Păr natural, fără proceduri chimice'],
+    ['dry-porous', 'Păr uscat / poros'],
+    ['fragile', 'Păr fragil / deteriorat'],
+    ['scalp', 'Probleme ale scalpului'],
+  ] : [
+    ['coloring', 'Окрашенные волосы'],
+    ['bleaching', 'Осветлённые волосы'],
+    ['chemical', 'Волосы после других химических процедур'],
+    ['natural', 'Натуральные волосы, без химических процедур'],
+    ['dry-porous', 'Сухие / пористые волосы'],
+    ['fragile', 'Ломкие / повреждённые волосы'],
+    ['scalp', 'Проблемы кожи головы'],
+  ]
   return <form className="contact-form" onSubmit={submit}>
     <label>{t.name}<input name="name" autoComplete="name" required minLength={2}/></label>
     <label>{t.phone}<input name="phone" type="tel" autoComplete="tel" required minLength={7}/></label>
     <label>{t.email}<input name="email" type="email" autoComplete="email"/></label>
-    <label>{t.interest}<select name="interest" required defaultValue=""><option value="" disabled>—</option><option value="hair-service">{locale === 'ro' ? 'Procedură pentru păr' : 'Процедура для волос'}</option><option value="scalp">{locale === 'ro' ? 'Scalp / tricoscopie' : 'Кожа головы / трихоскопия'}</option><option value="course">{locale === 'ro' ? 'Curs profesional' : 'Профессиональный курс'}</option></select></label>
+    <label>{t.interest}<select name="interest" required defaultValue=""><option value="" disabled>—</option><option value="hair-service">{isRo ? 'Procedură pentru păr' : 'Процедура для волос'}</option><option value="scalp">{isRo ? 'Scalp / tricoscopie' : 'Кожа головы / трихоскопия'}</option><option value="course">{isRo ? 'Curs profesional' : 'Профессиональный курс'}</option></select></label>
     {kind === 'booking' && <>
-      <label>{locale === 'ro' ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
-      <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(locale === 'ro' ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
-      <label className="hair-history-field">{t.hairCondition}
-        <select name="hairHistory" value={hairHistory} onChange={event => setHairHistory(event.target.value)}>
-          <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
-          {(locale === 'ro' ? [
-            ['coloring','Păr vopsit'],
-            ['bleaching','Păr decolorat'],
-            ['natural','Păr natural, fără proceduri chimice'],
-            ['dry-porous','Păr uscat / poros'],
-            ['fragile','Păr fragil / deteriorat'],
-            ['scalp','Probleme ale scalpului']
-          ] : [
-            ['coloring','Окрашенные волосы'],
-            ['bleaching','Осветлённые волосы'],
-            ['natural','Натуральные волосы, без химических процедур'],
-            ['dry-porous','Сухие / пористые волосы'],
-            ['fragile','Ломкие / повреждённые волосы'],
-            ['scalp','Проблемы кожи головы']
-          ]).map(([value, label]) => <option key={value} value={label}>{label}</option>)}
-        </select>
-      </label>
-      {(hairHistory === (locale === 'ro' ? 'Păr vopsit' : 'Окрашенные волосы') || hairHistory === (locale === 'ro' ? 'Păr decolorat' : 'Осветлённые волосы')) && <label>
-        {locale === 'ro' ? 'Când a fost ultima vopsire / decolorare?' : 'Когда вы последний раз окрашивали / осветляли волосы?'}
-        <select name="lastColoring" defaultValue="" required>
-          <option value="">{locale === 'ro' ? 'Selectează...' : 'Выберите...'}</option>
-          {(locale === 'ro' ? ['1–3 luni în urmă','3–6 luni în urmă','6–12 luni în urmă'] : ['1–3 месяца назад','3–6 месяцев назад','6–12 месяцев назад']).map(option => <option key={option} value={option}>{option}</option>)}
-        </select>
-      </label>}
+      <label>{isRo ? 'Data preferată (solicitare, nu confirmare)' : 'Предпочтительная дата (запрос, не подтверждение)'}<input name="preferredDate" type="date" min={new Date().toISOString().slice(0,10)}/></label>
+      <label>{t.hairLength}<select name="hairLength" defaultValue=""><option value="">—</option>{(isRo ? ['Scurt','Mediu','Lung','Foarte lung'] : ['Короткие','Средние','Длинные','Очень длинные']).map(v=><option key={v}>{v}</option>)}</select></label>
+      <fieldset className="hair-history-field">
+        <legend>{t.hairCondition}</legend>
+        {historyOptions.map(([value, label]) => <label className="checkbox-option" key={value}>
+          <input type="checkbox" name="hairHistory" value={label} checked={has(value)} onChange={event => setHairHistory(current => event.target.checked ? [...current, value] : current.filter(item => item !== value))}/>
+          <span>{label}</span>
+        </label>)}
+      </fieldset>
+      {has('coloring') && timeField('lastColoring', isRo ? 'Cu cât timp în urmă a fost vopsit părul?' : 'Как давно волосы были окрашены?')}
+      {has('bleaching') && timeField('lastBleaching', isRo ? 'Cu cât timp în urmă a fost decolorat părul?' : 'Как давно волосы были осветлены?')}
+      {has('chemical') && timeField('lastChemicalProcedure', isRo ? 'Cu cât timp în urmă au fost efectuate procedurile chimice?' : 'Как давно проводились химические процедуры?')}
     </>}
     <label>{t.message}<textarea name="message" rows={3}/></label>
     <label className="consent-label"><input type="checkbox" name="consent" required/><span>{t.consent}</span></label>
