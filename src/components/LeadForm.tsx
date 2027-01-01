@@ -22,20 +22,13 @@ export function LeadForm({ locale, kind = 'booking' }: { locale: Locale; kind?: 
         if (!response.ok) throw new Error('Request failed')
         setNotice(locale === 'ro' ? 'Solicitarea a fost transmisă. Îți mulțumim!' : 'Заявка отправлена. Спасибо!')
         form.reset()
+      } else if (siteConfig.email) {
+        const subject = encodeURIComponent(kind === 'course' ? 'Înscriere curs — Stela Butnari' : 'Solicitare consultație — Stela Butnari')
+        const body = encodeURIComponent(Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\\n'))
+        window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
+        setNotice(locale === 'ro' ? 'Am pregătit mesajul în aplicația de e-mail. Verifică mesajul și apasă Trimite.' : 'Сообщение подготовлено в почтовом приложении. Проверьте его и нажмите «Отправить».')
       } else {
-        const phone = siteConfig.whatsappNumber.replace(/\D/g, '')
-        if (phone) {
-          const message = Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n')
-          window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
-          setNotice(locale === 'ro' ? 'Am deschis WhatsApp cu solicitarea pregătită. Apasă Trimite în WhatsApp.' : 'Открыт WhatsApp с подготовленной заявкой. Нажмите «Отправить» в WhatsApp.')
-        } else if (siteConfig.email) {
-          const subject = encodeURIComponent(kind === 'course' ? 'Înscriere curs — Stela Butnari' : 'Solicitare consultație — Stela Butnari')
-          const body = encodeURIComponent(Object.entries(values).map(([key, value]) => `${key}: ${String(value)}`).join('\n'))
-          window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
-          setNotice(locale === 'ro' ? 'Am pregătit mesajul în aplicația de e-mail.' : 'Сообщение подготовлено в почтовом приложении.')
-        } else {
-          setNotice(t.formPending)
-        }
+        setNotice(t.formPending)
       }
     } catch {
       setNotice(locale === 'ro' ? 'Trimiterea nu a reușit. Verifică datele și încearcă din nou.' : 'Не удалось отправить. Проверьте данные и попробуйте ещё раз.')
